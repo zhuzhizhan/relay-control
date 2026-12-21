@@ -11,6 +11,37 @@
 - 默认开启自适应串口参数探测，自动匹配波特率、数据位、校验位、停止位
 - 提供单文件脚本 `relayctl.py` 和 Python 包两种使用方式
 
+## 继电器通道定义
+
+当前项目板卡的继电器地址与功能对应关系如下：
+
+| 继电器 | 地址 | 功能 |
+|---|---:|---|
+| 继电器 1 | `1` | 控制电源开关 |
+| 继电器 2 | `2` | 控制系统 reset |
+| 继电器 3 | `3` | 控制系统进入 maskrom |
+| 继电器 4 | `4` | 控制系统进入 recovery |
+
+示例：
+
+```bash
+# 控制电源开关
+relayctl on 1 -p /dev/ttyUSB0
+relayctl off 1 -p /dev/ttyUSB0
+
+# 控制系统 reset
+relayctl on 2 -p /dev/ttyUSB0
+relayctl off 2 -p /dev/ttyUSB0
+
+# 控制系统进入 maskrom
+relayctl on 3 -p /dev/ttyUSB0
+
+# 控制系统进入 recovery
+relayctl on 4 -p /dev/ttyUSB0
+```
+
+继电器实际吸合/释放对应的电平与动作时序由板卡接线和系统设计决定，操作前请确认当前板卡定义。
+
 ## 目录结构
 
 ```text

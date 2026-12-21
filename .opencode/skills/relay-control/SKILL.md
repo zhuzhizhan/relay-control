@@ -9,6 +9,19 @@ description: Use when controlling or troubleshooting a serial relay in this proj
 
 Control the serial relay described by `串口继电器指令表.xlsx`. The protocol is `A0 ADDR OP CHECKSUM`; addresses are `1..254`, default serial is `9600 8N1`, and the default port is `/dev/ttyUSB0`.
 
+## Channel Mapping
+
+Current board mapping:
+
+| Relay address | Function |
+|---:|---|
+| `1` | 控制电源开关 (power switch) |
+| `2` | 控制系统 reset (system reset) |
+| `3` | 控制系统进入 maskrom (enter maskrom) |
+| `4` | 控制系统进入 recovery (enter recovery) |
+
+Use the relay address matching the intended signal. Confirm with the user before actuating `on`/`off`/`toggle` on these channels.
+
 ## Preferred Invocation
 
 Run from `/home/zzz/code/zzz/relay-control` when using the standalone script.
